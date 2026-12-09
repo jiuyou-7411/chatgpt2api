@@ -8,9 +8,9 @@ from fastapi import HTTPException, Request
 from services.account_service import account_service
 from services.auth_service import auth_service
 from services.config import config
+from utils.app_paths import BASE_DIR, resolve_asset_dir
 
-BASE_DIR = Path(__file__).resolve().parents[1]
-WEB_DIST_DIR = BASE_DIR / "web_dist"
+WEB_DIST_DIR = resolve_asset_dir("web_dist")
 
 
 def extract_bearer_token(authorization: str | None) -> str:

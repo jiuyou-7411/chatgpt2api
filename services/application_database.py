@@ -10,9 +10,10 @@ from sqlalchemy.orm import declarative_base
 from sqlalchemy.pool import NullPool
 
 from services.application_schema_migrations import run_application_migrations
+from utils.app_paths import BASE_DIR
 
 
-ROOT_DIR = Path(__file__).resolve().parents[1]
+ROOT_DIR = BASE_DIR
 DEFAULT_DATA_DIR = ROOT_DIR / "data"
 DatabaseBase = declarative_base()
 

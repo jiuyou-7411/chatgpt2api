@@ -57,3 +57,4 @@ scripts/test_*.py
 scripts/image_upscale/node_modules/
 web/
 .playwright-cli/
+tiktoken_cache/
