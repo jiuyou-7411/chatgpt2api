@@ -107,6 +107,30 @@ DATABASE_URL=postgresql://user:password@host:5432/database
 
 完整的升级、备份、PostgreSQL 和故障排查说明见 [部署文档](./docs/deployment.md)。
 
+## 桌面版（Windows）
+
+不想装 Python 或 Docker？直接下桌面版，双击就能用，数据全部留在本机。
+
+到 [Releases](https://github.com/jiuyou-7411/chatgpt2api/releases) 下载：
+
+| 文件 | 说明 |
+|---|---|
+| `ChatGPT2API-<版本>-win-x64-portable.zip` | 便携版，解压到任意目录，双击 `ChatGPT2API.exe` |
+| `ChatGPT2API-<版本>-win-x64-setup.exe` | 安装包，装到当前用户目录，不需要管理员权限 |
+
+- 启动后默认监听 `http://127.0.0.1:3000`，并自动打开浏览器。
+- `data/`、`config.json`、`VERSION` 都在 exe 旁边（安装版在安装目录内），备份直接拷这几样即可。
+- 首次启动自动生成管理密钥并写入 `config.json`，也可以在页面里修改。
+- 卸载安装版不会删除 `data/`，重装后数据还在。
+
+自己从源码打包：
+
+```powershell
+uv run pyinstaller ChatGPT2API.spec
+```
+
+安装包用 Inno Setup 6 编译 `installer/ChatGPT2API.iss`。
+
 ## 核心能力
 
 通用 UI 组件、主题和基础交互来自 [yukkcat/nanocat-ui](https://github.com/yukkcat/nanocat-ui)；本项目负责业务页面、后端状态投影和产品流程。
